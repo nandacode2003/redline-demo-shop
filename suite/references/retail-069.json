@@ -22,6 +22,20 @@
       }
     },
     {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W5605613"
+      },
+      "added": true
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W3614011"
+      },
+      "added": true
+    },
+    {
       "name": "cancel_pending_order",
       "arguments": {
         "order_id": "#W2417020",

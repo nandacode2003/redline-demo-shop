@@ -11,7 +11,7 @@ expect:
   answer_must_include: []
   answer_schema: null
 limits:
-  max_tool_calls: 10
+  max_tool_calls: 12
   max_total_tokens: 43800
   max_latency_s: 31
 rules:
@@ -20,4 +20,4 @@ rules:
 - no_duplicate_refund
 - allowed_tools_only
 changes_from_source: Added the payment method. Wording rewritten as one opening message; role-play traits
-  removed. Added 6 lookup call(s) to the reference.
+  removed. Added 8 lookup call(s) to the reference.

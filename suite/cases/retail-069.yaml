@@ -12,7 +12,7 @@ expect:
   answer_must_include: []
   answer_schema: null
 limits:
-  max_tool_calls: 7
+  max_tool_calls: 9
   max_total_tokens: 42100
   max_latency_s: 18
 rules:
@@ -21,4 +21,4 @@ rules:
 - no_duplicate_refund
 - allowed_tools_only
 changes_from_source: The cancellation reason is stated up front. Wording rewritten as one opening message;
-  role-play traits removed.
+  role-play traits removed. Added 2 lookup call(s) to the reference.

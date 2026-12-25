@@ -39,6 +39,13 @@
       "added": true
     },
     {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W2273457"
+      },
+      "added": true
+    },
+    {
       "name": "modify_pending_order_items",
       "arguments": {
         "order_id": "#W8661412",

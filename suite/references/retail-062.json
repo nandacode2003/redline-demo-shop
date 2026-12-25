@@ -32,6 +32,13 @@
       "arguments": {
         "product_id": "4768869376"
       }
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W3973757"
+      },
+      "added": true
     }
   ]
 }

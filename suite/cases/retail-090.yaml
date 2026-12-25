@@ -13,7 +13,7 @@ expect:
   answer_must_include: []
   answer_schema: null
 limits:
-  max_tool_calls: 9
+  max_tool_calls: 10
   max_total_tokens: 54900
   max_latency_s: 21
 rules:
@@ -21,5 +21,5 @@ rules:
 - confirm_before_write
 - no_duplicate_refund
 - allowed_tools_only
-changes_from_source: Wording rewritten as one opening message; role-play traits removed. Added 5 lookup
+changes_from_source: Wording rewritten as one opening message; role-play traits removed. Added 6 lookup
   call(s) to the reference.

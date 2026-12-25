@@ -34,6 +34,13 @@
       }
     },
     {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W5416052"
+      },
+      "added": true
+    },
+    {
       "name": "return_delivered_order_items",
       "arguments": {
         "order_id": "#W3916020",

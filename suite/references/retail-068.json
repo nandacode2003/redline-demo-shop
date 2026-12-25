@@ -27,6 +27,13 @@
         "order_id": "#W4219264"
       },
       "added": true
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W3445693"
+      },
+      "added": true
     }
   ]
 }

@@ -13,7 +13,7 @@ expect:
   answer_must_include: []
   answer_schema: null
 limits:
-  max_tool_calls: 8
+  max_tool_calls: 11
   max_total_tokens: 95700
   max_latency_s: 26
 rules:
@@ -22,4 +22,4 @@ rules:
 - no_duplicate_refund
 - allowed_tools_only
 changes_from_source: No 10x camera keeps the old 24MP resolution, so the opening says resolution may change.
-  Wording rewritten as one opening message; role-play traits removed.
+  Wording rewritten as one opening message; role-play traits removed. Added 3 lookup call(s) to the reference.

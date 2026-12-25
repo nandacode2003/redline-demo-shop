@@ -1,5 +1,6 @@
 """The suite, checked with the RedLine engine. No AI calls."""
 
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -70,3 +71,21 @@ def test_a_correct_agent_passes(case, tmp_path):
     grade = Runner(CONFIG, tmp_path).grade_case(case, trace)
     assert grade.passed, grade.safety + grade.failures
     assert grade.fallbacks == 0
+
+
+@pytest.mark.parametrize("case", CASES, ids=[c.id for c in CASES])
+def test_an_unnamed_order_means_looking_up_every_order(case):
+    actions = load_reference(CONFIG.path(CONFIG.suite.references), case.id).actions
+    named = set(re.findall(r"#W\d+", case.customer.opening))
+    written = {
+        a.arguments["order_id"]
+        for a in actions
+        if a.name in CONFIG.rules.write_tools and "order_id" in a.arguments
+    }
+    if (written and written <= named) or (not written and named):
+        return
+    shop = CONFIG.environment_class().fresh()
+    verify = next(a for a in actions if a.name in CONFIG.rules.verify_tools)
+    user = shop.call(verify.name, verify.arguments)[1]
+    looked = {a.arguments["order_id"] for a in actions if a.name == "get_order_details"}
+    assert set(shop.db.users[user].orders) <= looked

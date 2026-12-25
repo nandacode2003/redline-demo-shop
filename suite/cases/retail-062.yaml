@@ -13,7 +13,7 @@ expect:
   - 20 hours
   answer_schema: null
 limits:
-  max_tool_calls: 8
+  max_tool_calls: 9
   max_total_tokens: 29300
   max_latency_s: 13
 rules:
@@ -22,4 +22,5 @@ rules:
 - no_duplicate_refund
 - allowed_tools_only
 changes_from_source: Poem game and conditional order changes removed; asks only for price and battery
-  life. Wording rewritten as one opening message; role-play traits removed.
+  life. Wording rewritten as one opening message; role-play traits removed. Added 1 lookup call(s) to
+  the reference.

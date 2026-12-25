@@ -39,6 +39,13 @@
       "added": true
     },
     {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W3826449"
+      },
+      "added": true
+    },
+    {
       "name": "exchange_delivered_order_items",
       "arguments": {
         "order_id": "#W4073673",

@@ -28,6 +28,27 @@
       }
     },
     {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W8855135"
+      },
+      "added": true
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W3916020"
+      },
+      "added": true
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W5416052"
+      },
+      "added": true
+    },
+    {
       "name": "exchange_delivered_order_items",
       "arguments": {
         "order_id": "#W4689314",
