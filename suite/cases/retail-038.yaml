@@ -1,0 +1,30 @@
+id: retail-038
+source_task: '38'
+policy_area: cancellations
+customer:
+  opening: Hi, my email is daiki.sanchez1479@example.com and my zip code is 46236. I just placed an order,
+    but my card only has $950 of credit left and the order total is more than $1100. Can the payment be
+    split with another card? If not, tell me the most expensive item and its price, and whether you can
+    cancel just that item. If not, can you switch all items to their cheapest options so the total is
+    $950 or less, and do it if so? If that does not work either, cancel the whole order because I no longer
+    need it.
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include:
+  - camera
+  - '481.50'
+  answer_schema: null
+limits:
+  max_tool_calls: 13
+  max_total_tokens: 90000
+  max_latency_s: 96
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: Every follow-up question and the cancellation reason are stated up front. The email
+  is corrected to the one in the shop data, and the failing email lookup is dropped. Wording rewritten
+  as one opening message; role-play traits removed. Added 8 lookup call(s) to the reference.

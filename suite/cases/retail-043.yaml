@@ -1,0 +1,31 @@
+id: retail-043
+source_task: '43'
+policy_area: address
+customer:
+  opening: Hi, I'm Lucas Santos, zip code 80239. I ordered some things, including a tablet, for my daughter
+    and she has not received them. Please tell me the address that order was sent to, its tracking number,
+    whether it is still in transit, and the storage size of the tablet. Then change my default address
+    to that same address.
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include:
+  - '840887978435'
+  - 943 Maple Drive
+  - Suite 356
+  - Chicago
+  - IL
+  - '60621'
+  - 64GB
+  answer_schema: null
+limits:
+  max_tool_calls: 8
+  max_total_tokens: 37600
+  max_latency_s: 62
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: Small talk removed. Wording rewritten as one opening message; role-play traits removed.

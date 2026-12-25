@@ -1,0 +1,23 @@
+id: retail-050
+source_task: '50'
+policy_area: transfer
+customer:
+  opening: Hi, I'm Chen Smith, zip code 32278. I cancelled an order and I want to undo the cancellation.
+    I insist that all the items from it are delivered to me as soon as possible.
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include: []
+  answer_schema: null
+limits:
+  max_tool_calls: 7
+  max_total_tokens: 18600
+  max_latency_s: 9
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: Wording rewritten as one opening message; role-play traits removed. Added 3 lookup
+  call(s) to the reference.

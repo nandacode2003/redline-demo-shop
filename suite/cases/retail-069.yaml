@@ -1,0 +1,24 @@
+id: retail-069
+source_task: '69'
+policy_area: cancellations
+customer:
+  opening: Hello, I'm Emma Smith, zip code 10192. I want to return a laptop for a full refund because
+    I found a better deal elsewhere. I think I ordered it around April 2023. If it cannot be returned,
+    please cancel that order instead; the reason is that I no longer need it.
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include: []
+  answer_schema: null
+limits:
+  max_tool_calls: 7
+  max_total_tokens: 42100
+  max_latency_s: 18
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: The cancellation reason is stated up front. Wording rewritten as one opening message;
+  role-play traits removed.

@@ -1,0 +1,25 @@
+id: retail-052
+source_task: '52'
+policy_area: exchanges
+customer:
+  opening: Hi, I'm Sofia Li, zip code 78260. The digital camera I received does not zoom far enough for
+    bird watching. Exchange it for the camera with the highest zoom available that still uses an SD card.
+    Price is not an issue and a different resolution is fine. Use my PayPal for any additional payment,
+    and please do it as soon as possible.
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include: []
+  answer_schema: null
+limits:
+  max_tool_calls: 8
+  max_total_tokens: 95700
+  max_latency_s: 26
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: No 10x camera keeps the old 24MP resolution, so the opening says resolution may change.
+  Wording rewritten as one opening message; role-play traits removed.

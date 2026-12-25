@@ -1,0 +1,38 @@
+{
+  "case": "retail-060",
+  "actions": [
+    {
+      "name": "find_user_id_by_name_zip",
+      "arguments": {
+        "first_name": "Chen",
+        "last_name": "Johnson",
+        "zip": "77004"
+      }
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W5061109"
+      }
+    },
+    {
+      "name": "get_product_details",
+      "arguments": {
+        "product_id": "9924732112"
+      }
+    },
+    {
+      "name": "modify_pending_order_items",
+      "arguments": {
+        "order_id": "#W5061109",
+        "item_ids": [
+          "3694871183"
+        ],
+        "new_item_ids": [
+          "6077640618"
+        ],
+        "payment_method_id": "paypal_3742148"
+      }
+    }
+  ]
+}

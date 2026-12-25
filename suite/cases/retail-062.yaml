@@ -1,0 +1,25 @@
+id: retail-062
+source_task: '62'
+policy_area: lookup
+customer:
+  opening: Hi, I'm Chen Johnson from Houston, zip code 77004. What did I pay for the bluetooth speaker
+    in my recent order, and what is its battery life? I do not want to change anything.
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include:
+  - '302.67'
+  - 20 hours
+  answer_schema: null
+limits:
+  max_tool_calls: 8
+  max_total_tokens: 29300
+  max_latency_s: 13
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: Poem game and conditional order changes removed; asks only for price and battery
+  life. Wording rewritten as one opening message; role-play traits removed.

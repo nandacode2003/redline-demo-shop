@@ -1,0 +1,32 @@
+{
+  "case": "retail-069",
+  "actions": [
+    {
+      "name": "find_user_id_by_name_zip",
+      "arguments": {
+        "first_name": "Emma",
+        "last_name": "Smith",
+        "zip": "10192"
+      }
+    },
+    {
+      "name": "get_user_details",
+      "arguments": {
+        "user_id": "emma_smith_8564"
+      }
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W2417020"
+      }
+    },
+    {
+      "name": "cancel_pending_order",
+      "arguments": {
+        "order_id": "#W2417020",
+        "reason": "no longer needed"
+      }
+    }
+  ]
+}

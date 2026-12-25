@@ -1,0 +1,23 @@
+id: retail-073
+source_task: '73'
+policy_area: returns
+customer:
+  opening: Hello, my email is fatima.wilson5721@example.com. I want to return everything in the order
+    I just received except the coffee machine. Please refund the original payment method.
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include: []
+  answer_schema: null
+limits:
+  max_tool_calls: 7
+  max_total_tokens: 30700
+  max_latency_s: 14
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: Added the refund method from the reference action. Wording rewritten as one opening
+  message; role-play traits removed. Added 3 lookup call(s) to the reference.

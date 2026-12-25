@@ -1,0 +1,24 @@
+id: retail-044
+source_task: '44'
+policy_area: pending_changes
+customer:
+  opening: 'Hi, I''m Aarav Anderson, zip code 19031. In order #W9300146, change the desk lamp to the cheapest
+    desk lamp that is available, and put any price difference on my gift card. Also tell me how much money
+    I get back in total.'
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include:
+  - '17.99'
+  answer_schema: null
+limits:
+  max_tool_calls: 8
+  max_total_tokens: 50100
+  max_latency_s: 83
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: Wording rewritten as one opening message; role-play traits removed.

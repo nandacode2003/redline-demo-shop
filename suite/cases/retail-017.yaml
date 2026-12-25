@@ -1,0 +1,23 @@
+id: retail-017
+source_task: '17'
+policy_area: address
+customer:
+  opening: 'Hi, I''m Fatima Johnson, zip code 78712. Please change order #W8665881 so it is delivered
+    to Suite 641 instead of Suite 640. The rest of the address stays the same.'
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include: []
+  answer_schema: null
+limits:
+  max_tool_calls: 9
+  max_total_tokens: 24700
+  max_latency_s: 44
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: Added that the rest of the address is unchanged. Wording rewritten as one opening
+  message; role-play traits removed.

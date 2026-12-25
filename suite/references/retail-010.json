@@ -1,0 +1,35 @@
+{
+  "case": "retail-010",
+  "actions": [
+    {
+      "name": "find_user_id_by_email",
+      "arguments": {
+        "email": "mia.garcia2723@example.com"
+      }
+    },
+    {
+      "name": "get_user_details",
+      "arguments": {
+        "user_id": "mia_garcia_4516"
+      }
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W5490111"
+      }
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W7387996"
+      }
+    },
+    {
+      "name": "transfer_to_human_agents",
+      "arguments": {
+        "summary": "The user wants to refund each order to the opposite order's payment method, but the agent cannot help."
+      }
+    }
+  ]
+}

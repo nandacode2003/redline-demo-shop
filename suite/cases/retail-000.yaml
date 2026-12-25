@@ -1,0 +1,26 @@
+id: retail-000
+source_task: '0'
+policy_area: exchanges
+customer:
+  opening: 'Hi, I''m Yusuf Rossi, zip code 19122. In order #W2378156 I want to exchange the mechanical
+    keyboard for the same one with clicky switches, and the smart thermostat for a black one that works
+    with Google Assistant (Google Home) instead of Apple HomeKit. Keep the keyboard full size with RGB
+    backlight if a clicky version exists; if it does not, take one with no backlight. Use my credit card
+    for any price difference.'
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include: []
+  answer_schema: null
+limits:
+  max_tool_calls: 8
+  max_total_tokens: 51300
+  max_latency_s: 26
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: Added colour and payment method so no follow-up question is needed. Wording rewritten
+  as one opening message; role-play traits removed.

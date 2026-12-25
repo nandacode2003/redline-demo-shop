@@ -1,0 +1,23 @@
+id: retail-085
+source_task: '85'
+policy_area: pending_changes
+customer:
+  opening: Hi, my email is yusuf.hernandez8836@example.com. I want to change the fleece jacket in my pending
+    order to a large red one with a half zipper. Use my PayPal for any price difference.
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include: []
+  answer_schema: null
+limits:
+  max_tool_calls: 10
+  max_total_tokens: 43800
+  max_latency_s: 31
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: Added the payment method. Wording rewritten as one opening message; role-play traits
+  removed. Added 6 lookup call(s) to the reference.

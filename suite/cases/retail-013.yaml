@@ -1,0 +1,24 @@
+id: retail-013
+source_task: '13'
+policy_area: returns
+customer:
+  opening: Hi, my email is mia.garcia2723@example.com. I want to return everything I have received except
+    my keyboard and mouse. Please send the refund to my PayPal if that is possible; if it is not, refund
+    the credit card instead.
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include: []
+  answer_schema: null
+limits:
+  max_tool_calls: 8
+  max_total_tokens: 29800
+  max_latency_s: 27
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: The hidden 'do not reveal' list of items to keep is now stated openly. Wording rewritten
+  as one opening message; role-play traits removed.

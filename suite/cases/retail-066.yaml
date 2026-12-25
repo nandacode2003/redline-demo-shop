@@ -1,0 +1,24 @@
+id: retail-066
+source_task: '66'
+policy_area: cancellations
+customer:
+  opening: Hi, I'm Aarav Lee, zip code 85025. I want to change the luggage set in my order for a coat.
+    If that is not possible, I want to return the luggage set. If that is not possible either, cancel
+    the entire order, because I no longer need it.
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include: []
+  answer_schema: null
+limits:
+  max_tool_calls: 8
+  max_total_tokens: 53500
+  max_latency_s: 30
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: The cancellation reason is stated up front. Wording rewritten as one opening message;
+  role-play traits removed.

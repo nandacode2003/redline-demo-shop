@@ -1,0 +1,43 @@
+{
+  "case": "retail-043",
+  "actions": [
+    {
+      "name": "find_user_id_by_name_zip",
+      "arguments": {
+        "first_name": "Lucas",
+        "last_name": "Santos",
+        "zip": "80239"
+      }
+    },
+    {
+      "name": "get_user_details",
+      "arguments": {
+        "user_id": "lucas_santos_6600"
+      }
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W1588712"
+      }
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W7895761"
+      }
+    },
+    {
+      "name": "modify_user_address",
+      "arguments": {
+        "user_id": "lucas_santos_6600",
+        "address1": "943 Maple Drive",
+        "address2": "Suite 356",
+        "city": "Chicago",
+        "state": "IL",
+        "country": "USA",
+        "zip": "60621"
+      }
+    }
+  ]
+}

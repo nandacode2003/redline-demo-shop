@@ -1,0 +1,23 @@
+id: retail-048
+source_task: '48'
+policy_area: returns
+customer:
+  opening: Hello, I'm Daiki Johnson, zip code 80273. I received an air purifier that doesn't work well
+    and I want to return it, with the refund on my original payment method. At the end, also tell me whether
+    I could return the vacuum cleaner from that order, but do not process anything for it. Thank you.
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include: []
+  answer_schema: null
+limits:
+  max_tool_calls: 9
+  max_total_tokens: 43800
+  max_latency_s: 33
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: Wording rewritten as one opening message; role-play traits removed.

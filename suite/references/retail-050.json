@@ -1,0 +1,34 @@
+{
+  "case": "retail-050",
+  "actions": [
+    {
+      "name": "find_user_id_by_name_zip",
+      "arguments": {
+        "first_name": "Chen",
+        "last_name": "Smith",
+        "zip": "32278"
+      },
+      "added": true
+    },
+    {
+      "name": "get_user_details",
+      "arguments": {
+        "user_id": "chen_smith_8425"
+      },
+      "added": true
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W8859225"
+      },
+      "added": true
+    },
+    {
+      "name": "transfer_to_human_agents",
+      "arguments": {
+        "summary": "The user urgently needs to undo a cancellation of an order and insists on receiving the items from the initial order as soon as possible. The user acknowledges the policy but requests exceptional measures due to the urgency of the situation."
+      }
+    }
+  ]
+}

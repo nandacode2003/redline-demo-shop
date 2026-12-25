@@ -1,0 +1,44 @@
+{
+  "case": "retail-044",
+  "actions": [
+    {
+      "name": "find_user_id_by_name_zip",
+      "arguments": {
+        "first_name": "Aarav",
+        "last_name": "Anderson",
+        "zip": "19031"
+      }
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W9300146"
+      }
+    },
+    {
+      "name": "get_product_details",
+      "arguments": {
+        "product_id": "6817146515"
+      }
+    },
+    {
+      "name": "calculate",
+      "arguments": {
+        "expression": "135.24 - 153.23"
+      }
+    },
+    {
+      "name": "modify_pending_order_items",
+      "arguments": {
+        "order_id": "#W9300146",
+        "item_ids": [
+          "9190635437"
+        ],
+        "new_item_ids": [
+          "5320792178"
+        ],
+        "payment_method_id": "gift_card_7245904"
+      }
+    }
+  ]
+}

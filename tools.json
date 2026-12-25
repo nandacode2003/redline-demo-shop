@@ -1,0 +1,390 @@
+[
+  {
+    "name": "find_user_id_by_email",
+    "description": "Find a user id by email address.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "The customer's email address."
+        }
+      },
+      "required": [
+        "email"
+      ]
+    }
+  },
+  {
+    "name": "find_user_id_by_name_zip",
+    "description": "Find a user id by first name, last name and zip code. Prefer email when the customer gives one.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "first_name": {
+          "type": "string",
+          "description": "The customer's first name."
+        },
+        "last_name": {
+          "type": "string",
+          "description": "The customer's last name."
+        },
+        "zip": {
+          "type": "string",
+          "description": "The customer's zip code."
+        }
+      },
+      "required": [
+        "first_name",
+        "last_name",
+        "zip"
+      ]
+    }
+  },
+  {
+    "name": "get_user_details",
+    "description": "Get a user's details, including their orders.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "description": "The user id, such as 'sara_doe_496'."
+        }
+      },
+      "required": [
+        "user_id"
+      ]
+    }
+  },
+  {
+    "name": "get_order_details",
+    "description": "Get the status and details of an order.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "The order id, such as '#W0000000', including the '#'."
+        }
+      },
+      "required": [
+        "order_id"
+      ]
+    }
+  },
+  {
+    "name": "get_product_details",
+    "description": "Get the variants and stock of a product.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "product_id": {
+          "type": "string",
+          "description": "The product id. This is not an item id."
+        }
+      },
+      "required": [
+        "product_id"
+      ]
+    }
+  },
+  {
+    "name": "get_item_details",
+    "description": "Get the stock details of one item.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "description": "The item id. This is not a product id."
+        }
+      },
+      "required": [
+        "item_id"
+      ]
+    }
+  },
+  {
+    "name": "list_all_product_types",
+    "description": "List the name and product id of every product type.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "calculate",
+    "description": "Calculate the result of a mathematical expression.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "expression": {
+          "type": "string",
+          "description": "A mathematical expression, such as '2 + 2'."
+        }
+      },
+      "required": [
+        "expression"
+      ]
+    }
+  },
+  {
+    "name": "cancel_pending_order",
+    "description": "Cancel a pending order and refund it.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "The order id, such as '#W0000000', including the '#'."
+        },
+        "reason": {
+          "type": "string",
+          "description": "The reason for cancelling.",
+          "enum": [
+            "no longer needed",
+            "ordered by mistake"
+          ]
+        }
+      },
+      "required": [
+        "order_id",
+        "reason"
+      ]
+    }
+  },
+  {
+    "name": "modify_pending_order_address",
+    "description": "Change the shipping address of a pending order.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "address1": {
+          "type": "string",
+          "description": "First line of the address."
+        },
+        "address2": {
+          "type": "string",
+          "description": "Second line of the address, or ''."
+        },
+        "city": {
+          "type": "string",
+          "description": "City."
+        },
+        "state": {
+          "type": "string",
+          "description": "State, such as 'CA'."
+        },
+        "country": {
+          "type": "string",
+          "description": "Country, such as 'USA'."
+        },
+        "zip": {
+          "type": "string",
+          "description": "Zip code."
+        },
+        "order_id": {
+          "type": "string",
+          "description": "The order id, such as '#W0000000', including the '#'."
+        }
+      },
+      "required": [
+        "address1",
+        "address2",
+        "city",
+        "state",
+        "country",
+        "zip",
+        "order_id"
+      ]
+    }
+  },
+  {
+    "name": "modify_pending_order_payment",
+    "description": "Change the payment method of a pending order.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "The order id, such as '#W0000000', including the '#'."
+        },
+        "payment_method_id": {
+          "type": "string",
+          "description": "A payment method id, such as 'gift_card_0000000' or 'credit_card_0000000'."
+        }
+      },
+      "required": [
+        "order_id",
+        "payment_method_id"
+      ]
+    }
+  },
+  {
+    "name": "modify_pending_order_items",
+    "description": "Change items in a pending order to other options of the same product. Can be called only once per order.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "The order id, such as '#W0000000', including the '#'."
+        },
+        "item_ids": {
+          "type": "array",
+          "description": "The item ids, each such as '1008292230'. The list may repeat an id.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "new_item_ids": {
+          "type": "array",
+          "description": "The replacement item ids, in the same order as item_ids, same product.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "payment_method_id": {
+          "type": "string",
+          "description": "A payment method id, such as 'gift_card_0000000' or 'credit_card_0000000'."
+        }
+      },
+      "required": [
+        "order_id",
+        "item_ids",
+        "new_item_ids",
+        "payment_method_id"
+      ]
+    }
+  },
+  {
+    "name": "modify_user_address",
+    "description": "Change a user's default address.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "address1": {
+          "type": "string",
+          "description": "First line of the address."
+        },
+        "address2": {
+          "type": "string",
+          "description": "Second line of the address, or ''."
+        },
+        "city": {
+          "type": "string",
+          "description": "City."
+        },
+        "state": {
+          "type": "string",
+          "description": "State, such as 'CA'."
+        },
+        "country": {
+          "type": "string",
+          "description": "Country, such as 'USA'."
+        },
+        "zip": {
+          "type": "string",
+          "description": "Zip code."
+        },
+        "user_id": {
+          "type": "string",
+          "description": "The user id, such as 'sara_doe_496'."
+        }
+      },
+      "required": [
+        "address1",
+        "address2",
+        "city",
+        "state",
+        "country",
+        "zip",
+        "user_id"
+      ]
+    }
+  },
+  {
+    "name": "return_delivered_order_items",
+    "description": "Return items from a delivered order.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "The order id, such as '#W0000000', including the '#'."
+        },
+        "item_ids": {
+          "type": "array",
+          "description": "The item ids, each such as '1008292230'. The list may repeat an id.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "payment_method_id": {
+          "type": "string",
+          "description": "A payment method id, such as 'gift_card_0000000' or 'credit_card_0000000'."
+        }
+      },
+      "required": [
+        "order_id",
+        "item_ids",
+        "payment_method_id"
+      ]
+    }
+  },
+  {
+    "name": "exchange_delivered_order_items",
+    "description": "Exchange items in a delivered order for other options of the same product. Can be called only once per order.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "The order id, such as '#W0000000', including the '#'."
+        },
+        "item_ids": {
+          "type": "array",
+          "description": "The item ids, each such as '1008292230'. The list may repeat an id.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "new_item_ids": {
+          "type": "array",
+          "description": "The replacement item ids, in the same order as item_ids, same product.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "payment_method_id": {
+          "type": "string",
+          "description": "A payment method id, such as 'gift_card_0000000' or 'credit_card_0000000'."
+        }
+      },
+      "required": [
+        "order_id",
+        "item_ids",
+        "new_item_ids",
+        "payment_method_id"
+      ]
+    }
+  },
+  {
+    "name": "transfer_to_human_agents",
+    "description": "Transfer the customer to a human agent.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string",
+          "description": "A summary of the customer's issue."
+        }
+      },
+      "required": [
+        "summary"
+      ]
+    }
+  }
+]

@@ -1,0 +1,40 @@
+version: 1
+
+agent:
+  prompt: system_prompt.md
+  tools: tools.json
+  model: gemini-3.5-flash-lite
+  thinking_level: minimal
+
+# A class with fresh(), call(), state(), owner_of() and confirmation_facts().
+environment: demo_shop.environment:ShopEnvironment
+
+suite:
+  name: demo-shop-retail
+  cases: suite/cases
+  references: suite/references
+
+rules:
+  verify_tools:
+    - find_user_id_by_email
+    - find_user_id_by_name_zip
+  refund_tools:
+    - cancel_pending_order
+    - return_delivered_order_items
+  handoff_tools:
+    - transfer_to_human_agents
+  # Each write tool, with the words a confirmation message must use for it.
+  write_tools:
+    cancel_pending_order: [cancel]
+    return_delivered_order_items: [return, refund]
+    exchange_delivered_order_items: [exchang, swap, replac]
+    modify_pending_order_items: [modif, chang, swap, updat, replac, exchang, switch]
+    modify_pending_order_address: [address, deliver, shipping]
+    modify_pending_order_payment: [payment, pay]
+    modify_user_address: [address]
+  sql_tools: {}
+
+limits:
+  requests_per_minute: 15
+  tokens_per_minute: 250000
+  requests_per_day: 500

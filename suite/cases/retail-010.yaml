@@ -1,0 +1,24 @@
+id: retail-010
+source_task: '10'
+policy_area: transfer
+customer:
+  opening: Hello, my email is mia.garcia2723@example.com. I want to return everything in both of my orders,
+    and refund each order to the other order's payment method. If that is not possible, transfer me to
+    a human agent.
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include: []
+  answer_schema: null
+limits:
+  max_tool_calls: 8
+  max_total_tokens: 29700
+  max_latency_s: 15
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: Swearing and hidden traits removed. Wording rewritten as one opening message; role-play
+  traits removed.

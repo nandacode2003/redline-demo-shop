@@ -1,0 +1,26 @@
+id: retail-060
+source_task: '60'
+policy_area: pending_changes
+customer:
+  opening: 'Hi, I''m Chen Johnson from Houston, zip code 77004. In order #W5061109, change my wireless
+    earbuds to blue ones at the same price or lower, and please confirm the price to me. If there is more
+    than one such option, I want the one without water resistance. Use my PayPal for the price difference.
+    Please resolve this as soon as possible.'
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include:
+  - '242.92'
+  answer_schema: null
+limits:
+  max_tool_calls: 7
+  max_total_tokens: 33000
+  max_latency_s: 33
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: Added the payment method; the preference is stated up front. Wording rewritten as
+  one opening message; role-play traits removed.

@@ -1,0 +1,25 @@
+id: retail-082
+source_task: '82'
+policy_area: returns
+customer:
+  opening: Hi, I'm Chen Silva, zip code 46281. I received two tablets and only need one. I want to return
+    the more expensive one and get the refund to my credit card. If a refund to my credit card is not
+    possible for it, then return everything in that order and refund it all to my gift card.
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include: []
+  answer_schema: null
+limits:
+  max_tool_calls: 10
+  max_total_tokens: 54000
+  max_latency_s: 21
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: The fallback condition is stated up front instead of being revealed when the agent
+  answers. Wording rewritten as one opening message; role-play traits removed. Added 6 lookup call(s)
+  to the reference.

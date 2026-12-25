@@ -1,0 +1,49 @@
+{
+  "case": "retail-017",
+  "actions": [
+    {
+      "name": "find_user_id_by_name_zip",
+      "arguments": {
+        "first_name": "Fatima",
+        "last_name": "Johnson",
+        "zip": "78712"
+      }
+    },
+    {
+      "name": "get_user_details",
+      "arguments": {
+        "user_id": "fatima_johnson_7581"
+      }
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W5199551"
+      }
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W8665881"
+      }
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W9389413"
+      }
+    },
+    {
+      "name": "modify_pending_order_address",
+      "arguments": {
+        "order_id": "#W8665881",
+        "address1": "123 Elm Street",
+        "address2": "Suite 641",
+        "city": "Austin",
+        "state": "TX",
+        "country": "USA",
+        "zip": "78712"
+      }
+    }
+  ]
+}

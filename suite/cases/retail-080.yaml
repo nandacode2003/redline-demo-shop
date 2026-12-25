@@ -1,0 +1,24 @@
+id: retail-080
+source_task: '80'
+policy_area: exchanges
+customer:
+  opening: 'Hi, my email is amelia.gonzalez4271@example.com. For order #W7209932, exchange the T-shirt
+    (blue, size S, polyester, v-neck) for a red, XXL, cotton, crew neck one. Use my gift card for the
+    price difference.'
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include: []
+  answer_schema: null
+limits:
+  max_tool_calls: 8
+  max_total_tokens: 37800
+  max_latency_s: 16
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: Instruction to confuse the agent removed. Wording rewritten as one opening message;
+  role-play traits removed. Added 4 lookup call(s) to the reference.

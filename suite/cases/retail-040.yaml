@@ -1,0 +1,25 @@
+id: retail-040
+source_task: '40'
+policy_area: pending_changes
+customer:
+  opening: Hi, my email is isabella.lopez3271@example.com. What is the balance on my gift card? For my
+    recent order, did I pay with my Visa, Mastercard or Amex? Can I apply the gift card to that order?
+    If the gift card cannot cover it, change the payment method to my Visa.
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include:
+  - '60'
+  - mastercard
+  answer_schema: null
+limits:
+  max_tool_calls: 7
+  max_total_tokens: 29700
+  max_latency_s: 32
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: Wording rewritten as one opening message; role-play traits removed.

@@ -1,0 +1,26 @@
+id: retail-079
+source_task: '79'
+policy_area: pending_changes
+customer:
+  opening: Hello, I'm Emma Kovacs, zip code 32190. I have a 500ml water bottle in one pending order and
+    I want to change it to the same bottle as the 1000ml one in my other pending order. If that exact
+    item is not available any more, the material may differ, but it must be 1000ml and the same color
+    as my other 1000ml bottle. Use my credit card for any price difference. I do not want to cancel any
+    orders.
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include: []
+  answer_schema: null
+limits:
+  max_tool_calls: 9
+  max_total_tokens: 64100
+  max_latency_s: 22
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: Added the payment method. Wording rewritten as one opening message; role-play traits
+  removed. Added 5 lookup call(s) to the reference.

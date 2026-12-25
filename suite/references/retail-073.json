@@ -1,0 +1,39 @@
+{
+  "case": "retail-073",
+  "actions": [
+    {
+      "name": "find_user_id_by_email",
+      "arguments": {
+        "email": "fatima.wilson5721@example.com"
+      },
+      "added": true
+    },
+    {
+      "name": "get_user_details",
+      "arguments": {
+        "user_id": "fatima_wilson_7472"
+      },
+      "added": true
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W5272531"
+      },
+      "added": true
+    },
+    {
+      "name": "return_delivered_order_items",
+      "arguments": {
+        "order_id": "#W5272531",
+        "item_ids": [
+          "7228247242",
+          "2698416822",
+          "8098621301",
+          "3320557165"
+        ],
+        "payment_method_id": "credit_card_6824399"
+      }
+    }
+  ]
+}

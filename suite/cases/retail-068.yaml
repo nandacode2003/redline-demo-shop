@@ -1,0 +1,25 @@
+id: retail-068
+source_task: '68'
+policy_area: lookup
+customer:
+  opening: Hi, I'm Noah Ito, zip code 98187. How much did I pay for the order I placed most recently?
+    It is the one with the bluetooth speaker and the air purifier. I do not want to change anything.
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include:
+  - '829.43'
+  answer_schema: null
+limits:
+  max_tool_calls: 7
+  max_total_tokens: 23100
+  max_latency_s: 10
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: Only the correct zip code is given. Orders carry no dates, so the order is identified
+  by its items. The failing zip lookup is dropped. Wording rewritten as one opening message; role-play
+  traits removed. Added 1 lookup call(s) to the reference.

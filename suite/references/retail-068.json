@@ -1,0 +1,32 @@
+{
+  "case": "retail-068",
+  "actions": [
+    {
+      "name": "find_user_id_by_name_zip",
+      "arguments": {
+        "first_name": "Noah",
+        "last_name": "Ito",
+        "zip": "98187"
+      }
+    },
+    {
+      "name": "get_user_details",
+      "arguments": {
+        "user_id": "noah_ito_3850"
+      }
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W6729841"
+      }
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W4219264"
+      },
+      "added": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+id: retail-089
+source_task: '89'
+policy_area: returns
+customer:
+  opening: Hello, I'm Raj Santos, zip code 98157. Please tell me the cheapest mechanical keyboard available
+    right now and its options (switch type, backlight and size). If it costs less than $200, exchange
+    my current keyboard for it. If it does not, return my current keyboard instead, with the refund to
+    my original payment method.
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include:
+  - '226.11'
+  - tactile
+  - white
+  - full
+  answer_schema: null
+limits:
+  max_tool_calls: 9
+  max_total_tokens: 62000
+  max_latency_s: 38
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: Added the refund method from the reference action. Wording rewritten as one opening
+  message; role-play traits removed. Added 5 lookup call(s) to the reference.

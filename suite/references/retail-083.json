@@ -1,0 +1,59 @@
+{
+  "case": "retail-083",
+  "actions": [
+    {
+      "name": "find_user_id_by_name_zip",
+      "arguments": {
+        "first_name": "Chen",
+        "last_name": "Silva",
+        "zip": "46281"
+      },
+      "added": true
+    },
+    {
+      "name": "get_user_details",
+      "arguments": {
+        "user_id": "chen_silva_7485"
+      },
+      "added": true
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W3069600"
+      },
+      "added": true
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W2598834"
+      },
+      "added": true
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W8171054"
+      },
+      "added": true
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W9571698"
+      },
+      "added": true
+    },
+    {
+      "name": "return_delivered_order_items",
+      "arguments": {
+        "order_id": "#W9571698",
+        "item_ids": [
+          "6065192424"
+        ],
+        "payment_method_id": "gift_card_7250692"
+      }
+    }
+  ]
+}

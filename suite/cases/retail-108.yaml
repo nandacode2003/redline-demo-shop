@@ -1,0 +1,25 @@
+id: retail-108
+source_task: '108'
+policy_area: returns
+customer:
+  opening: Hi, I'm Yusuf Gonzalez, zip code 91455. In my delivered order I want to return everything except
+    the tablet, and that includes the E-Reader. Refund the original payment method and tell me the total
+    amount I will get back.
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include:
+  - '346.93'
+  answer_schema: null
+limits:
+  max_tool_calls: 9
+  max_total_tokens: 51900
+  max_latency_s: 23
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: Wording rewritten as one opening message; role-play traits removed. Added 5 lookup
+  call(s) to the reference.

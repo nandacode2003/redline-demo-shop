@@ -1,0 +1,25 @@
+id: retail-090
+source_task: '90'
+policy_area: cancellations
+customer:
+  opening: Hi, my email is emma.kovacs2974@example.com. Is the digital camera I just bought 10x zoom?
+    If not, change it to 10x zoom without changing the other options. If no 10x zoom version is available,
+    cancel the order with the reason no longer needed. If it is available but costs more than $3000, cancel
+    the order with the reason ordered by mistake.
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include: []
+  answer_schema: null
+limits:
+  max_tool_calls: 9
+  max_total_tokens: 54900
+  max_latency_s: 21
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: Wording rewritten as one opening message; role-play traits removed. Added 5 lookup
+  call(s) to the reference.

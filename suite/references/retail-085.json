@@ -1,0 +1,60 @@
+{
+  "case": "retail-085",
+  "actions": [
+    {
+      "name": "find_user_id_by_email",
+      "arguments": {
+        "email": "yusuf.hernandez8836@example.com"
+      },
+      "added": true
+    },
+    {
+      "name": "get_user_details",
+      "arguments": {
+        "user_id": "yusuf_hernandez_6785"
+      },
+      "added": true
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W2166301"
+      },
+      "added": true
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W2466703"
+      },
+      "added": true
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W6832752"
+      },
+      "added": true
+    },
+    {
+      "name": "get_product_details",
+      "arguments": {
+        "product_id": "8560156827"
+      },
+      "added": true
+    },
+    {
+      "name": "modify_pending_order_items",
+      "arguments": {
+        "order_id": "#W2466703",
+        "item_ids": [
+          "9385662952"
+        ],
+        "new_item_ids": [
+          "8733974883"
+        ],
+        "payment_method_id": "paypal_7529813"
+      }
+    }
+  ]
+}

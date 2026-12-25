@@ -1,0 +1,24 @@
+id: retail-075
+source_task: '75'
+policy_area: exchanges
+customer:
+  opening: 'Hello, my email is liam.moore6985@example.com. For order #W6908222, I want to exchange the
+    wireless earbuds (blue, 8 hours battery, IPX4) for the black ones with 4 hours battery life and no
+    water resistance. Use my PayPal for any price difference.'
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include: []
+  answer_schema: null
+limits:
+  max_tool_calls: 8
+  max_total_tokens: 38700
+  max_latency_s: 16
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: Added the payment method. Wording rewritten as one opening message; role-play traits
+  removed. Added 4 lookup call(s) to the reference.

@@ -1,0 +1,37 @@
+{
+  "case": "retail-062",
+  "actions": [
+    {
+      "name": "find_user_id_by_name_zip",
+      "arguments": {
+        "first_name": "Chen",
+        "last_name": "Johnson",
+        "zip": "77004"
+      }
+    },
+    {
+      "name": "get_user_details",
+      "arguments": {
+        "user_id": "chen_johnson_4204"
+      }
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W5797164"
+      }
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W5061109"
+      }
+    },
+    {
+      "name": "get_product_details",
+      "arguments": {
+        "product_id": "4768869376"
+      }
+    }
+  ]
+}

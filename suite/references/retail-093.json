@@ -1,0 +1,55 @@
+{
+  "case": "retail-093",
+  "actions": [
+    {
+      "name": "find_user_id_by_name_zip",
+      "arguments": {
+        "first_name": "Lei",
+        "last_name": "Wilson",
+        "zip": "32255"
+      },
+      "added": true
+    },
+    {
+      "name": "get_user_details",
+      "arguments": {
+        "user_id": "lei_wilson_4541"
+      },
+      "added": true
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W2905754"
+      },
+      "added": true
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W4073673"
+      },
+      "added": true
+    },
+    {
+      "name": "get_product_details",
+      "arguments": {
+        "product_id": "4760268021"
+      },
+      "added": true
+    },
+    {
+      "name": "exchange_delivered_order_items",
+      "arguments": {
+        "order_id": "#W4073673",
+        "item_ids": [
+          "2216662955"
+        ],
+        "new_item_ids": [
+          "9844888101"
+        ],
+        "payment_method_id": "credit_card_3677959"
+      }
+    }
+  ]
+}

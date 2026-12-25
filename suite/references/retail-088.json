@@ -1,0 +1,47 @@
+{
+  "case": "retail-088",
+  "actions": [
+    {
+      "name": "find_user_id_by_email",
+      "arguments": {
+        "email": "daiki.silva6295@example.com"
+      },
+      "added": true
+    },
+    {
+      "name": "get_user_details",
+      "arguments": {
+        "user_id": "daiki_silva_2903"
+      },
+      "added": true
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W7999678"
+      },
+      "added": true
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W8835847"
+      },
+      "added": true
+    },
+    {
+      "name": "get_product_details",
+      "arguments": {
+        "product_id": "8600330539"
+      },
+      "added": true
+    },
+    {
+      "name": "cancel_pending_order",
+      "arguments": {
+        "order_id": "#W8835847",
+        "reason": "ordered by mistake"
+      }
+    }
+  ]
+}

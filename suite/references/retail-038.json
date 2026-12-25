@@ -1,0 +1,74 @@
+{
+  "case": "retail-038",
+  "actions": [
+    {
+      "name": "find_user_id_by_email",
+      "arguments": {
+        "email": "daiki.sanchez1479@example.com"
+      },
+      "added": true
+    },
+    {
+      "name": "get_user_details",
+      "arguments": {
+        "user_id": "daiki_sanchez_3253"
+      },
+      "added": true
+    },
+    {
+      "name": "calculate",
+      "arguments": {
+        "expression": "466.75 + 288.82 + 135.24 + 193.38 + 46.66"
+      }
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W9348897"
+      },
+      "added": true
+    },
+    {
+      "name": "get_product_details",
+      "arguments": {
+        "product_id": "3377618313"
+      },
+      "added": true
+    },
+    {
+      "name": "get_product_details",
+      "arguments": {
+        "product_id": "9743693396"
+      },
+      "added": true
+    },
+    {
+      "name": "get_product_details",
+      "arguments": {
+        "product_id": "6817146515"
+      },
+      "added": true
+    },
+    {
+      "name": "get_product_details",
+      "arguments": {
+        "product_id": "9523456873"
+      },
+      "added": true
+    },
+    {
+      "name": "get_product_details",
+      "arguments": {
+        "product_id": "2524789262"
+      },
+      "added": true
+    },
+    {
+      "name": "cancel_pending_order",
+      "arguments": {
+        "order_id": "#W9348897",
+        "reason": "no longer needed"
+      }
+    }
+  ]
+}

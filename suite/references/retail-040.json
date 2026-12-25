@@ -1,0 +1,30 @@
+{
+  "case": "retail-040",
+  "actions": [
+    {
+      "name": "find_user_id_by_email",
+      "arguments": {
+        "email": "isabella.lopez3271@example.com"
+      }
+    },
+    {
+      "name": "get_user_details",
+      "arguments": {
+        "user_id": "isabella_lopez_6490"
+      }
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W4923227"
+      }
+    },
+    {
+      "name": "modify_pending_order_payment",
+      "arguments": {
+        "order_id": "#W4923227",
+        "payment_method_id": "credit_card_8897086"
+      }
+    }
+  ]
+}

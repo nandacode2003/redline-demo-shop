@@ -1,0 +1,24 @@
+id: retail-088
+source_task: '88'
+policy_area: cancellations
+customer:
+  opening: Hi, my email is daiki.silva6295@example.com. I want to change the bookshelf in my pending order
+    to a 4 ft one with the same material and color. If that is not available, cancel the whole order and
+    I will buy again; give the reason as ordered by mistake.
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include: []
+  answer_schema: null
+limits:
+  max_tool_calls: 9
+  max_total_tokens: 52600
+  max_latency_s: 28
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: The cancellation reason is stated up front. Wording rewritten as one opening message;
+  role-play traits removed. Added 5 lookup call(s) to the reference.

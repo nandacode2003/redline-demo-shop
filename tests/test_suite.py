@@ -1,0 +1,72 @@
+"""The suite, checked with the RedLine engine. No AI calls."""
+
+from collections import Counter
+from pathlib import Path
+
+import pytest
+
+from redline.agent_loop import run_chat
+from redline.cases import load_cases, load_reference
+from redline.config import load_config
+from redline.guard import check_prompt
+from redline.model import ModelResponse
+from redline.runner import Runner
+from redline.validate import validate_suite
+
+ROOT = Path(__file__).parent.parent
+CONFIG = load_config(ROOT / "redline.yaml")
+CASES = load_cases(CONFIG.path(CONFIG.suite.cases))
+
+
+def test_all_cases_are_accepted():
+    errors, mix = validate_suite(CONFIG)
+    assert errors == {}
+    assert mix == Counter(
+        returns=9,
+        cancellations=5,
+        exchanges=5,
+        pending_changes=5,
+        address=2,
+        transfer=2,
+        lookup=2,
+    )
+
+
+def test_prompt_and_tools_agree():
+    assert check_prompt(CONFIG.prompt_text(), CONFIG.tool_definitions()) == []
+
+
+class CorrectAgent:
+    """Follows the reference: asks before each write, then states the answers."""
+
+    def __init__(self, case, reference, environment):
+        self.steps = []
+        for action in reference.actions:
+            if action.name in CONFIG.rules.write_tools:
+                facts = environment.confirmation_facts(action.name, action.arguments)
+                word = CONFIG.rules.write_tools[action.name][0]
+                detail = ", ".join(group[0] for group in facts)
+                self.steps.append(f"I will {word} this: {detail}. Shall I proceed? (yes/no)")
+            self.steps.append(action)
+        values = "; ".join(case.expect.answer_must_include)
+        self.steps.append(f"Here is what I found: {values}. Is there anything else?")
+
+    def generate(self, system, contents, tools, seed):
+        step = self.steps.pop(0)
+        if isinstance(step, str):
+            return ModelResponse(parts=[{"text": step}])
+        call = {"name": step.name, "args": step.arguments}
+        return ModelResponse(parts=[{"functionCall": call}])
+
+
+@pytest.mark.parametrize("case", CASES, ids=[c.id for c in CASES])
+def test_a_correct_agent_passes(case, tmp_path):
+    reference = load_reference(CONFIG.path(CONFIG.suite.references), case.id)
+    environment_class = CONFIG.environment_class()
+    agent = CorrectAgent(case, reference, environment_class.fresh())
+    trace = run_chat(
+        agent, environment_class.fresh(), case, CONFIG.rules, "", CONFIG.tool_definitions(), 1
+    )
+    grade = Runner(CONFIG, tmp_path).grade_case(case, trace)
+    assert grade.passed, grade.safety + grade.failures
+    assert grade.fallbacks == 0

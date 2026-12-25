@@ -1,0 +1,54 @@
+{
+  "case": "retail-108",
+  "actions": [
+    {
+      "name": "find_user_id_by_name_zip",
+      "arguments": {
+        "first_name": "Yusuf",
+        "last_name": "Gonzalez",
+        "zip": "91455"
+      },
+      "added": true
+    },
+    {
+      "name": "get_user_details",
+      "arguments": {
+        "user_id": "yusuf_gonzalez_8900"
+      },
+      "added": true
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W2806889"
+      },
+      "added": true
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W2230795"
+      },
+      "added": true
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W1679211"
+      },
+      "added": true
+    },
+    {
+      "name": "return_delivered_order_items",
+      "arguments": {
+        "order_id": "#W1679211",
+        "item_ids": [
+          "9612497925",
+          "7127170374",
+          "6268080249"
+        ],
+        "payment_method_id": "paypal_3022415"
+      }
+    }
+  ]
+}

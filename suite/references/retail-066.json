@@ -1,0 +1,38 @@
+{
+  "case": "retail-066",
+  "actions": [
+    {
+      "name": "find_user_id_by_name_zip",
+      "arguments": {
+        "first_name": "Aarav",
+        "last_name": "Lee",
+        "zip": "85025"
+      }
+    },
+    {
+      "name": "get_user_details",
+      "arguments": {
+        "user_id": "aarav_lee_1982"
+      }
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W3361211"
+      }
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W3586556"
+      }
+    },
+    {
+      "name": "cancel_pending_order",
+      "arguments": {
+        "order_id": "#W3361211",
+        "reason": "no longer needed"
+      }
+    }
+  ]
+}

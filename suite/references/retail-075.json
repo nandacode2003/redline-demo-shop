@@ -1,0 +1,46 @@
+{
+  "case": "retail-075",
+  "actions": [
+    {
+      "name": "find_user_id_by_email",
+      "arguments": {
+        "email": "liam.moore6985@example.com"
+      },
+      "added": true
+    },
+    {
+      "name": "get_user_details",
+      "arguments": {
+        "user_id": "liam_moore_4057"
+      },
+      "added": true
+    },
+    {
+      "name": "get_order_details",
+      "arguments": {
+        "order_id": "#W6908222"
+      },
+      "added": true
+    },
+    {
+      "name": "get_product_details",
+      "arguments": {
+        "product_id": "9924732112"
+      },
+      "added": true
+    },
+    {
+      "name": "exchange_delivered_order_items",
+      "arguments": {
+        "order_id": "#W6908222",
+        "item_ids": [
+          "8555936349"
+        ],
+        "new_item_ids": [
+          "4063058357"
+        ],
+        "payment_method_id": "paypal_4518393"
+      }
+    }
+  ]
+}
