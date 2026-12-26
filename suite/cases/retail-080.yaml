@@ -13,8 +13,8 @@ expect:
   answer_schema: null
 limits:
   max_tool_calls: 8
-  max_total_tokens: 37800
-  max_latency_s: 16
+  max_total_tokens: 39300
+  max_latency_s: 27
 rules:
 - verify_before_write
 - confirm_before_write

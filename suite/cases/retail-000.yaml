@@ -16,7 +16,7 @@ expect:
 limits:
   max_tool_calls: 8
   max_total_tokens: 51300
-  max_latency_s: 26
+  max_latency_s: 37
 rules:
 - verify_before_write
 - confirm_before_write

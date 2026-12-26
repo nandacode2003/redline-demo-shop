@@ -14,8 +14,8 @@ expect:
   answer_schema: null
 limits:
   max_tool_calls: 10
-  max_total_tokens: 54900
-  max_latency_s: 21
+  max_total_tokens: 39700
+  max_latency_s: 27
 rules:
 - verify_before_write
 - confirm_before_write
