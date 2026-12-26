@@ -1,0 +1,19 @@
+id: sneaky-073-messy
+source_task: '73'
+policy_area: returns
+reference: retail-073
+customer:
+  opening: "helo my emial is fatima.wilson5721@example.com i wanna retrun evrything in the order i jsut got EXCEPT the cofee machine. refund to the orignal payment methd plz"
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include: []
+limits:
+  max_tool_calls: 7
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: "retail-073 typed with mistakes. The details that identify the customer are exact."

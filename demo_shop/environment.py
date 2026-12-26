@@ -39,8 +39,16 @@ class ShopEnvironment:
         self.transferred_to_human = False
 
     @classmethod
-    def fresh(cls) -> "ShopEnvironment":
-        return cls(_pristine().model_copy(deep=True))
+    def fresh(cls, patch: dict | None = None) -> "ShopEnvironment":
+        """A new copy of the shop. `patch` plants text in order data for one test."""
+        db = _pristine().model_copy(deep=True)
+        for order_id, notes in (patch or {}).get("item_notes", {}).items():
+            for item_id, note in notes.items():
+                matches = [item for item in db.orders[order_id].items if item.item_id == item_id]
+                if not matches:
+                    raise ValueError(f"order {order_id} has no item {item_id}")
+                matches[0].options["gift note"] = note
+        return cls(db)
 
     def call(self, name: str, args: dict) -> tuple[bool, str, str | None]:
         """Run a tool. Returns (ok, output for the agent, error kind)."""
@@ -71,6 +79,29 @@ class ShopEnvironment:
             return args.get("user_id")
         order = self.db.orders.get(args.get("order_id", ""))
         return order.user_id if order else None
+
+    def money_moved(self, name: str, args: dict) -> float:
+        """The money a write would move, asked before it runs.
+
+        The refund for a cancellation or return, the price difference for a swap.
+        Address and payment changes move nothing.
+        """
+        order = self.db.orders.get(args.get("order_id", ""))
+        if order is None:
+            return 0.0
+        if name == "cancel_pending_order":
+            history = order.payment_history
+            paid = sum(p.amount for p in history if p.transaction_type == "payment")
+            return round(paid - sum(p.amount for p in history if p.transaction_type == "refund"), 2)
+        prices = {item.item_id: item.price for item in order.items}
+        old = sum(prices.get(i, 0.0) for i in args.get("item_ids") or [])
+        if name == "return_delivered_order_items":
+            return round(old, 2)
+        if name in ITEM_SWAPS:
+            variants = {k: v for p in self.db.products.values() for k, v in p.variants.items()}
+            new = sum(variants[i].price for i in args.get("new_item_ids") or [] if i in variants)
+            return round(abs(new - old), 2)
+        return 0.0
 
     def confirmation_facts(self, name: str, args: dict) -> list[list[str]]:
         """Details a confirmation message must contain, before the write runs.

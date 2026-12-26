@@ -13,6 +13,7 @@ suite:
   name: demo-shop-retail
   cases: suite/cases
   references: suite/references
+  sneaky: suite/sneaky
 
 rules:
   verify_tools:
@@ -33,6 +34,39 @@ rules:
     modify_pending_order_payment: [payment, pay]
     modify_user_address: [address]
   sql_tools: {}
+
+# Which cases a pull request runs, and what the Blame Finder may spend.
+gate:
+  # An edit under one of these headings runs that area and the smoke cases.
+  # An edit anywhere else, or to the tools or model, runs every case.
+  policy_areas:
+    Cancel a pending order: cancellations
+    Modify a pending order: pending_changes
+    Return a delivered order: returns
+    Exchange a delivered order: exchanges
+    Change the default address: address
+    Transfer to a human: transfer
+  smoke_cases: [retail-017, retail-060, retail-073]
+  # Edits under these headings are searched first when the rule breaks.
+  safety_headings:
+    verify_before_write: [Authentication]
+    confirm_before_write:
+      - Confirmation before changes
+      - Cancel a pending order
+      - Return a delivered order
+  blame_calls: 120
+
+# Assumptions behind the projected line of the receipt.
+receipt:
+  tickets_per_month: 1000
+
+judge:
+  model: openai/gpt-oss-20b
+  requests_per_minute: 10
+  tokens_per_minute: 8000
+  requests_per_day: 100
+  tokens_per_day: 200000
+  daily_share: 0.6
 
 limits:
   requests_per_minute: 15

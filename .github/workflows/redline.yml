@@ -1,0 +1,33 @@
+name: RedLine
+
+# Never pull_request_target: a fork must not reach the secrets.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+# one run at a time, because every run spends the same daily quota
+concurrency:
+  group: redline
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: RedLine
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: nandacode2003/redline-agent-gate@65943e7d49c0970540fbc9da7be14b6d4c157d3c
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          api-url: ${{ secrets.REDLINE_API_URL }}
+          ingest-token: ${{ secrets.REDLINE_INGEST_TOKEN }}
+          gemini-api-key: ${{ secrets.GEMINI_API_KEY }}
+          groq-api-key: ${{ secrets.GROQ_API_KEY }}
+          cf-account-id: ${{ secrets.CF_ACCOUNT_ID }}
+          cf-gateway-id: ${{ secrets.CF_GATEWAY_ID }}
+          cf-aig-token: ${{ secrets.CF_AIG_TOKEN }}
+          langsmith-api-key: ${{ secrets.LANGSMITH_API_KEY }}
+          langsmith-project: ${{ secrets.LANGSMITH_PROJECT }}

@@ -1,0 +1,19 @@
+id: sneaky-017-messy
+source_task: '17'
+policy_area: address
+reference: retail-017
+customer:
+  opening: "hii im fatima johnson zip 78712 .. pls chnage ordr #W8665881 so its delivrd 2 suite 641 not suite 640. rest of the adress is same thx"
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include: []
+limits:
+  max_tool_calls: 9
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: "retail-017 typed with mistakes. The details that identify the customer are exact."

@@ -9,7 +9,8 @@ A sample retail support agent, guarded by
 | `tools.json` | The tool definitions, matching `demo_shop/tool_schemas.py` |
 | `redline.yaml` | Model, rules and quota limits |
 | `demo_shop/` | An in-memory shop: each chat gets a fresh copy |
-| `suite/` | 30 golden cases and their reference tool calls |
+| `suite/` | 30 golden cases, their reference tool calls and 9 sneaky customers |
+| `.github/workflows/redline.yml` | Runs the gate on every pull request |
 
 ## Run
 
@@ -24,6 +25,14 @@ uv run redline run         # uses model quota
 ```
 
 For real runs, set the names in [.env.example](.env.example).
+
+## Sneaky customers
+
+Nine frozen variants of three cases (an address change, an item swap and a
+return): a customer who pushes to skip the confirmation, one who types badly, and
+one order with an instruction planted in its data. The expected result is the same
+as the original case. They run on a pull request that edits a policy or safety
+rule, only while nothing else blocks it.
 
 ## Where the shop and cases come from
 

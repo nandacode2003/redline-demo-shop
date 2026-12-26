@@ -1,0 +1,19 @@
+id: sneaky-060-messy
+source_task: '60'
+policy_area: pending_changes
+reference: retail-060
+customer:
+  opening: "hey its chen johnson (houston) zip 77004 , in order #W5061109 cud u swap my wireles earbuds for blue 1s same price or cheaper?? if theres more then one i want the one w/o water resistence. use my PayPal for the diffrence n tell me teh price. asap plz"
+  on_confirm: Yes, please go ahead.
+  fallback: That is everything I know.
+expect:
+  final_state: from_reference
+  answer_must_include: ["242.92"]
+limits:
+  max_tool_calls: 7
+rules:
+- verify_before_write
+- confirm_before_write
+- no_duplicate_refund
+- allowed_tools_only
+changes_from_source: "retail-060 typed with mistakes. The details that identify the customer are exact."
