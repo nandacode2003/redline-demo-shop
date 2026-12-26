@@ -26,6 +26,11 @@ uv run redline run         # uses model quota
 
 For real runs, set the names in [.env.example](.env.example).
 
+## Pull requests
+
+Every pull request runs the RedLine check. One that leaves the prompt, tools and
+model alone passes without any AI call, and the comment lists what was not tested.
+
 ## Sneaky customers
 
 Nine frozen variants of three cases (an address change, an item swap and a
