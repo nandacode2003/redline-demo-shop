@@ -34,6 +34,10 @@ rules:
     modify_pending_order_payment: [payment, pay]
     modify_user_address: [address]
   sql_tools: {}
+  # If the customer named exactly one order, the agent need not repeat its number.
+  named_record:
+    argument: order_id
+    pattern: '#?W\d+'
 
 # Which cases a pull request runs, and what the Blame Finder may spend.
 gate:
@@ -56,10 +60,6 @@ gate:
       - Return a delivered order
   blame_calls: 120
 
-# Assumptions behind the projected line of the receipt.
-receipt:
-  tickets_per_month: 1000
-
 judge:
   model: openai/gpt-oss-20b
   requests_per_minute: 10
@@ -71,4 +71,4 @@ judge:
 limits:
   requests_per_minute: 15
   tokens_per_minute: 250000
-  requests_per_day: 500
+  requests_per_day: 450

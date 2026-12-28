@@ -376,7 +376,7 @@ wheels = [
 [[package]]
 name = "redline-agent-gate"
 version = "0.1.0"
-source = { git = "https://github.com/nandacode2003/redline-agent-gate#65943e7d49c0970540fbc9da7be14b6d4c157d3c" }
+source = { git = "https://github.com/nandacode2003/redline-agent-gate#a2a09158df75cc77cdf0d51c87559d99d3b5f37f" }
 dependencies = [
     { name = "httpx" },
     { name = "jsonschema" },
