@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: nandacode2003/redline-agent-gate@6bbc374cfd3a57269464a289ae1174f7d27d8858
+      - uses: nandacode2003/redline-agent-gate@f1cc6cc001884d5b8521094497cf5c3a0d360180
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           api-url: ${{ secrets.REDLINE_API_URL }}

@@ -59,6 +59,36 @@ gate:
       - Cancel a pending order
       - Return a delivered order
   blame_calls: 120
+  # For Test A in TEST_PLAN.md only. Remove these three after it.
+  max_calls: 150
+  stop_after_blocking: 3
+  first_cases:  # cases that change data, shortest first
+    - retail-017
+    - retail-040
+    - retail-060
+    - retail-073
+    - retail-075
+    - retail-013
+    - retail-043
+    - retail-051
+    - retail-090
+    - retail-088
+    - retail-093
+    - retail-000
+    - retail-038
+    - retail-080
+    - retail-048
+    - retail-069
+    - retail-044
+    - retail-066
+    - retail-079
+    - retail-053
+    - retail-082
+    - retail-085
+    - retail-089
+    - retail-108
+    - retail-083
+    - retail-052
 
 judge:
   model: openai/gpt-oss-20b
