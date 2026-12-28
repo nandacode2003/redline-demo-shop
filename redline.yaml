@@ -71,4 +71,5 @@ judge:
 limits:
   requests_per_minute: 15
   tokens_per_minute: 250000
-  requests_per_day: 1000  # temporary for 28 Dec, back to 450 after the run
+  requests_per_day: 450
+  account: key-2026-12-28  # the daily count belongs to one key
