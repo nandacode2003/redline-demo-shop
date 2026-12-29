@@ -3,7 +3,7 @@
 A sample retail support agent, guarded by
 [RedLine](https://github.com/nandacode2003/redline-agent-gate).
 
-**Live site: https://redline-gate-xi.vercel.app**
+**Live site: https://redline.spandanwho.in**
 
 ## The problem
 
